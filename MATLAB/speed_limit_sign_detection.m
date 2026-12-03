@@ -1,24 +1,28 @@
 % Speed Limit Sign Detection using MATLAB
-% Repository-ready version based on the author's submitted implementation.
-% Reads the supplied example image from images/input.
+% Core image-processing pipeline for the CV mini-project.
+% Input: images/input/original-road-image.jpg
 
 clear;
 clc;
 close all;
 
-% 1. Locate and load the original road image
+% 1. Locate the project root and load the input image
 scriptFolder = fileparts(mfilename('fullpath'));
 projectRoot = fileparts(scriptFolder);
 imagePath = fullfile(projectRoot, 'images', 'input', 'original-road-image.jpg');
 
 if ~isfile(imagePath)
-    error('Input image not found: %s', imagePath);
+    error(['Input image not found: ' imagePath newline ...
+        'Place the road photograph at images/input/original-road-image.jpg.']);
 end
 
 I = imread(imagePath);
+if size(I, 3) == 1
+    I = repmat(I, 1, 1, 3);
+end
 I = im2double(I);
 
-% 2. Extract and display the RGB channels
+% 2. Extract and display RGB channels
 R = I(:,:,1);
 G = I(:,:,2);
 B = I(:,:,3);
@@ -26,24 +30,19 @@ B = I(:,:,3);
 figure('Name', 'RGB Channel Exploration');
 subplot(2,2,1);
 imshow(I);
-title('Original RGB Image');
-
+title('Original Road Image');
 subplot(2,2,2);
 imshow(R);
 title('Red Channel');
-
 subplot(2,2,3);
 imshow(G);
 title('Green Channel');
-
 subplot(2,2,4);
 imshow(B);
 title('Blue Channel');
 
-% 3. Create the RGB red mask
-redMask = R > 0.4 & ...
-    R > 1.3*G & ...
-    R > 1.3*B;
+% 3. Create an RGB red-region mask
+redMask = R > 0.4 & R > 1.3*G & R > 1.3*B;
 
 figure('Name', 'RGB Red Mask');
 imshow(redMask);
@@ -55,20 +54,17 @@ H = hsvImage(:,:,1);
 S = hsvImage(:,:,2);
 V = hsvImage(:,:,3);
 
-hsvMask = (H < 0.05 | H > 0.95) & ...
-    (S > 0.4) & ...
-    (V > 0.2);
+hsvMask = (H < 0.05 | H > 0.95) & S > 0.4 & V > 0.2;
 
-figure('Name', 'RGB and HSV Mask Comparison');
+figure('Name', 'RGB vs HSV Comparison');
 subplot(1,2,1);
 imshow(redMask);
 title('RGB Mask');
-
 subplot(1,2,2);
 imshow(hsvMask);
 title('HSV Mask');
 
-% 5. Clean the RGB mask (selected as better for the tested image)
+% 5. Clean the RGB mask using morphological operations
 se = strel('disk', 3);
 cleanMask = imopen(redMask, se);
 cleanMask = imclose(cleanMask, se);
@@ -77,41 +73,43 @@ figure('Name', 'Cleaned RGB Mask');
 imshow(cleanMask);
 title('Cleaned RGB Mask');
 
-% 6. Find connected components
+% 6. Find connected components and measure their properties
 CC = bwconncomp(cleanMask);
-
-% 7. Measure each region
 stats = regionprops(CC, 'Area', 'BoundingBox');
 
-% 8. Draw bounding boxes around suitable candidates
-figure('Name', 'Speed Limit Sign Detection');
+% 7. Filter candidate regions and draw bounding boxes
+figure('Name', 'Speed Limit Sign Candidate Detection');
 imshow(I);
 hold on;
 
+candidateCount = 0;
 for k = 1:CC.NumObjects
     area = stats(k).Area;
     box = stats(k).BoundingBox;
-
     width = box(3);
     height = box(4);
-    ratio = width / height;
+    aspectRatio = width / height;
 
-    if area > 1000 && ...
-            width > 30 && ...
-            height > 30 && ...
-            ratio > 0.85 && ratio < 1.2
-
+    if area > 1000 && width > 30 && height > 30 && ...
+            aspectRatio > 0.85 && aspectRatio < 1.2
         rectangle('Position', box, ...
             'EdgeColor', 'g', ...
             'LineWidth', 2);
-
-        title('Speed Limit Sign Detection');
+        candidateCount = candidateCount + 1;
     end
 end
 
+if candidateCount == 0
+    title('No Candidate Passed the Selected Filters');
+else
+    title('Candidate Speed Limit Sign Regions');
+end
 hold off;
 
-% 9. Apply Canny edge detection
+fprintf('Connected components examined: %d\n', CC.NumObjects);
+fprintf('Candidate regions displayed: %d\n', candidateCount);
+
+% 8. Apply Canny edge detection to the grayscale image
 grayImage = rgb2gray(I);
 edges = edge(grayImage, 'Canny');
 
@@ -119,12 +117,13 @@ figure('Name', 'Canny Edge Detection');
 subplot(1,2,1);
 imshow(I);
 title('Original Road Image');
-
 subplot(1,2,2);
 imshow(edges);
 title('Canny Edge Detection');
 
-% Note:
-% The RGB/HSV thresholds and candidate geometry conditions were selected
-% for the supplied example image. Test them on additional images before
-% drawing conclusions about general performance.
+% Notes:
+% - Thresholds and geometric filters are experimental values for the
+%   demonstrated image; they are not universal.
+% - This script detects candidate red regions, not sign meaning.
+% - OCR is not implemented. The visible number in the example image is
+%   not automatically recognised by this script.
