@@ -1,40 +1,48 @@
 # Project progress
 
-## Project objective
+## Objective
 
-Detect a likely red-bordered speed-limit sign in a road photograph using MATLAB, draw a bounding box and explore Canny edges. Reading the displayed number with OCR is an optional bonus.
+Explore a MATLAB image-processing pipeline for detecting likely red-bordered speed-limit signs in a road photograph, highlight candidate regions and inspect scene edges.
 
-## Completed core work (based on the submitted script and screenshots)
+## Implemented in the repository script
 
-- [x] Load the road image with `imread()` and convert it with `im2double()`.
-- [x] Extract RGB channels for analysis.
-- [x] Create an RGB red-region mask.
-- [x] Create an HSV mask for comparison.
-- [x] Compare RGB and HSV; select RGB for the supplied example.
+- [x] Load an input road image from a path relative to the script.
+- [x] Extract and display RGB channels.
+- [x] Generate an RGB red-region mask.
+- [x] Generate an HSV mask for comparison.
 - [x] Apply morphological opening and closing.
 - [x] Find connected components.
-- [x] Measure area and bounding boxes using `regionprops()`.
-- [x] Filter candidates using area, width, height and aspect ratio.
-- [x] Draw a green bounding box around the sign candidate.
-- [x] Apply Canny edge detection to the grayscale image.
-- [x] Capture and add the original image, RGB mask, HSV mask, final detection and Canny screenshots to the repository.
-- [x] Document the methodology, comparison and limitations.
+- [x] Measure area and bounding boxes with `regionprops()`.
+- [x] Filter candidate regions using area, dimensions and aspect ratio.
+- [x] Draw green bounding boxes around candidate regions.
+- [x] Apply Canny edge detection.
+- [x] Print the number of components and candidate regions.
 
-## Final evidence to capture from the updated script
+## Repository documentation
 
-- [ ] RGB channel exploration screenshot.
-- [ ] Cleaned RGB mask screenshot.
+- [x] Main README describes the workflow, requirements, run instructions and limitations.
+- [x] Methodology and RGB-vs-HSV comparison documented.
+- [x] Limitations and future test cases documented.
+- [x] Expected input and result screenshot paths documented.
 
-The repository script was updated to display both of these outputs because they are specifically requested in the project submission checklist. Run the updated script in MATLAB and add these two screenshots to `results/`.
+## Still required from the project owner
 
-## Optional / future work
+- [ ] Add the original road photograph at `images/input/original-road-image.jpg`.
+- [ ] Run the updated MATLAB script with the actual input image.
+- [ ] Capture RGB channel exploration.
+- [ ] Capture RGB and HSV masks.
+- [ ] Capture the cleaned RGB mask.
+- [ ] Capture final candidate bounding-box output.
+- [ ] Capture Canny edge output.
+- [ ] Add the screenshots under `results/`.
+- [ ] Test additional images: distant, angled, multiple signs, no sign and confusing red objects.
 
-- [ ] Add MATLAB OCR to a crop of the sign (bonus; not in the submitted script).
-- [ ] Test distant and angled signs.
-- [ ] Test images with multiple signs.
-- [ ] Test images with no speed-limit sign.
-- [ ] Test confusing red objects and document a failure case if one occurs.
+## Optional future work
+
+- [ ] Add sign cropping and MATLAB OCR as a bonus extension.
+- [ ] Evaluate detection performance on a labelled set of images.
+- [ ] Tune thresholds using a broader range of lighting and viewpoints.
 
 ## Current status
 
-**Core detection implemented; one-image result documented.** The repository code is based on the author's submitted implementation. The repository-ready version has additional display windows for the RGB channels and cleaned mask; it has not been independently executed in this environment.
+**Core pipeline and documentation are present. Visual evidence and broader testing remain pending.** The script has been updated in the repository but has not been executed in MATLAB in this environment. Do not report accuracy or general reliability until testing has been completed.
