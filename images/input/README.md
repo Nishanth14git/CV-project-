@@ -1,7 +1,11 @@
 # Input images
 
-The correction bundle contains `original-road-image.png`, a crop from the user's MATLAB screenshot. It is 256 × 343 pixels because the submitted source was a screenshot of a MATLAB figure rather than the standalone input photograph.
+Place the road photograph used by the MATLAB script in this folder with the exact filename:
 
-For best clarity and future experiments, add the original full-resolution road photograph as `road.png` in the project root (the current MATLAB script's expected input) and optionally keep a copy here for reference.
+`original-road-image.jpg`
 
-Use images you are allowed to share and retain source/attribution details where applicable.
+The script reads this file relative to its own location.
+
+Use an image you have permission to share. If the source photograph is from an external dataset or website, record its source and licence/attribution here.
+
+The original full-resolution photograph is preferred over a crop taken from a MATLAB screenshot.
