@@ -1,23 +1,28 @@
-# Speed Limit Sign Detection using MATLAB
+# Speed Limit Sign Detection Using MATLAB
 
-A MATLAB Computer Vision mini-project that detects likely red speed-limit signs in road photographs and highlights candidates with a bounding box.
+A computer-vision mini-project that explores colour segmentation and basic image-processing techniques to identify likely red-bordered speed-limit signs in road photographs.
 
-## Project status
+> **Project type:** MATLAB image processing  
+> **Status:** Core pipeline implemented; visual evidence and broader testing are still being completed.
 
-The author has implemented and demonstrated the core image-processing pipeline on a road photograph containing an **80** speed-limit sign. The supplied screenshots show RGB and HSV masks, Canny edges and a final green bounding box.
+## Overview
 
-For the tested image and selected thresholds, the RGB mask gave a clearer red-border mask with fewer unwanted white regions than the HSV mask. This result is image-specific, not a general claim that RGB is always better.
+The project uses a colour-based and geometry-based pipeline to identify candidate speed-limit signs. It compares RGB and HSV red-region masks, cleans the selected mask using morphological operations, measures connected components, and draws bounding boxes around regions that satisfy selected geometric conditions. Canny edge detection is also used to examine scene boundaries.
 
-## Implemented workflow
+The current demonstration is based on one road photograph containing a sign displaying **80**. The value is visible in the photograph; the current script does **not** read it using OCR.
 
-1. Load `road.png` and convert it to double precision.
-2. Extract R, G and B channels.
-3. Create and compare RGB and HSV red masks.
-4. Clean the RGB mask using morphological opening and closing with a disk structuring element of radius 3.
-5. Find connected components using `bwconncomp`.
-6. Measure area and bounding boxes using `regionprops`; derive width, height and aspect ratio.
-7. Draw green bounding boxes around candidate regions meeting the chosen conditions.
-8. Convert the image to grayscale and apply Canny edge detection.
+## Processing pipeline
+
+1. Load the input road photograph.
+2. Convert the image to double precision and inspect its RGB channels.
+3. Create an RGB red mask and an HSV red mask.
+4. Compare the two masks on the example image.
+5. Apply morphological opening and closing to the RGB mask.
+6. Detect connected components.
+7. Measure component area and bounding boxes.
+8. Filter candidates using area, dimensions and aspect ratio.
+9. Draw green bounding boxes around accepted candidates.
+10. Convert the image to grayscale and apply Canny edge detection.
 
 ## Repository structure
 
@@ -26,38 +31,81 @@ CV-project-/
 ├── README.md
 ├── MATLAB/
 │   ├── README.md
-│   ├── 01_image_exploration.m
 │   └── speed_limit_sign_detection.m
 ├── images/
 │   ├── input/
+│   │   └── README.md
 │   └── test/
+│       └── README.md
 ├── results/
+│   ├── README.md
 │   ├── masks/
+│   │   └── README.md
 │   └── detections/
+│       └── README.md
 ├── documentation/
+│   ├── methodology.md
+│   ├── rgb-vs-hsv-comparison.md
+│   └── limitations.md
 ├── project-requirements/
+│   └── project-brief.md
 └── progress/
+    └── learning-progress.md
 ```
 
-## Run the MATLAB script
+## Requirements
 
-1. Place the original colour input image in the project root as `road.png`, or update the filename in the script.
-2. Open `MATLAB/speed_limit_sign_detection.m` in MATLAB.
-3. Run the script.
+- MATLAB
+- Image Processing Toolbox (for functions such as `rgb2hsv`, `strel`, `imopen`, `imclose`, `bwconncomp`, `regionprops`, and `edge`)
 
-The current script preserves the author's thresholds and region-selection conditions. They should be retested on additional images.
+## Run the project
 
-## Results
+1. Clone or download this repository.
+2. Add the input photograph at `images/input/original-road-image.jpg`.
+3. Open `MATLAB/speed_limit_sign_detection.m` in MATLAB.
+4. Run the script.
 
-Expected screenshot files are documented in [results/README.md](results/README.md). The incorrect earlier JPG uploads have been removed. Corrected PNG crops are available in the image-corrections bundle shared in the project chat and need to be uploaded to the matching folders.
+The script locates the input relative to its own file location, so MATLAB's current working directory does not need to be the repository root.
 
-## Limitations and remaining work
+If your image has a different filename or format, update `imagePath` near the beginning of the script.
 
-- Thresholds were selected for one demonstrated image.
-- Other red objects may be mistaken for signs.
-- Lighting, distance and viewing angle may affect the masks.
-- Canny detects scene boundaries, not sign meaning.
-- Testing with distant, angled, multiple-sign, no-sign and confusing-red-object images remains pending.
-- OCR is an optional extension and is not implemented in the supplied MATLAB script.
+## Selected experimental parameters
 
-This repository documents the author's implementation and evidence. It does not claim general accuracy until more test images are evaluated.
+| Stage | Selected condition |
+|---|---|
+| RGB red mask | `R > 0.4`, `R > 1.3*G`, `R > 1.3*B` |
+| HSV comparison | Red hue near 0/1, saturation > 0.4, value > 0.2 |
+| Morphology | Disk structuring element, radius 3 |
+| Candidate area | Greater than 1000 pixels |
+| Candidate width and height | Each greater than 30 pixels |
+| Aspect ratio | Between 0.85 and 1.2 |
+| Edge detection | Canny |
+
+These values were selected for the demonstrated example. They are not universal parameters and have not been validated across a large dataset.
+
+## Results and evidence
+
+The repository currently contains documentation describing the expected screenshots, but the original input photograph and corrected result screenshots still need to be added. See [results/README.md](results/README.md) for the intended file names.
+
+Do not interpret the selected candidate as a validated detection rate or general-purpose traffic-sign detector. Additional positive and negative test images are required.
+
+## Limitations
+
+- Red objects other than speed-limit signs may be selected.
+- Lighting, shadows, image quality, distance and viewing angle can affect colour thresholds.
+- Simple geometric filtering may reject valid signs or accept incorrect regions.
+- Canny edge detection finds image boundaries; it does not identify sign meaning.
+- OCR is not implemented in the current script.
+- The pipeline has only been demonstrated on the supplied example; broader evaluation remains future work.
+
+## Future improvements
+
+- Add and evaluate multiple test images, including no-sign and confusing-red-object cases.
+- Save reproducible output images for each processing stage.
+- Tune thresholds using a representative dataset.
+- Add sign cropping and OCR as an optional extension.
+- Explore more robust detection methods after establishing a reliable baseline.
+
+## Learning objectives
+
+This project provides practical experience with MATLAB image handling, RGB/HSV colour spaces, binary masks, morphological processing, connected components, region properties, bounding-box visualisation and edge detection.
