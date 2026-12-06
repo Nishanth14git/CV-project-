@@ -1,41 +1,51 @@
 # Project progress
 
 ## Objective
-Build and document a MATLAB classical computer-vision pipeline that locates candidate red-bordered speed-limit sign regions in road photographs.
 
-## Implemented in the MATLAB script
+Build and document a MATLAB classical computer-vision pipeline that identifies candidate red-bordered speed-limit-sign regions in road photographs.
+
+## Implemented in the repository script
+
 - [x] Load an input image relative to the script location.
-- [x] Extract RGB channels.
+- [x] Extract and display RGB channels.
 - [x] Generate RGB and HSV red-region masks.
 - [x] Apply morphological opening and closing.
 - [x] Find connected components and measure region properties.
-- [x] Filter candidates by area, dimensions and aspect ratio.
-- [x] Draw green bounding boxes.
+- [x] Filter candidate regions by area, dimensions and aspect ratio.
+- [x] Draw bounding boxes around accepted candidates.
 - [x] Apply Canny edge detection.
-- [x] Print component and candidate counts.
-- [x] Save visual outputs automatically under `results/`.
+- [x] Save diagnostic figures and edge-map output under `results/`.
 
-## Evidence uploaded to GitHub
-- [x] Original road photograph (WebP).
+## Supplied visual evidence committed
+
+- [x] Original road photograph.
 - [x] RGB red-mask screenshot.
 - [x] HSV red-mask screenshot.
-- [ ] Fresh MATLAB-exported RGB channel figure.
-- [ ] Fresh MATLAB-exported cleaned mask.
-- [ ] Fresh MATLAB-exported final detection figure.
-- [ ] Fresh MATLAB-exported Canny figure.
+- [x] Canny edge-detection screenshot.
 
-## Remaining validation
-- [ ] Run the revised script in MATLAB and resolve any environment-specific image-reading issue.
-- [ ] Confirm all output files are generated and visually correct.
+## Still to generate from a MATLAB run
+
+- [ ] RGB channel exploration PNG.
+- [ ] Cleaned RGB mask PNG.
+- [ ] Side-by-side RGB/HSV comparison PNG.
+- [ ] Final candidate bounding-box PNG.
+- [ ] Binary Canny edge-map PNG.
+- [ ] Inspect all outputs and commit the generated files if suitable.
+
+## Validation still required
+
+- [ ] Execute the script in the target MATLAB release.
 - [ ] Test a distant sign.
 - [ ] Test an angled sign.
 - [ ] Test multiple signs.
 - [ ] Test an image without a speed-limit sign.
 - [ ] Test confusing red objects.
-- [ ] Record actual observations and, if ground-truth labels are available, calculate precision and recall.
+- [ ] Record actual observations and labelled ground-truth counts before reporting performance metrics.
 
 ## Scope boundary
-The current pipeline detects candidate red regions. OCR and automatic speed-number recognition are not implemented. The displayed 80 is visible in the input photograph, not machine-read by this script.
+
+The current pipeline detects candidate red regions using colour and geometry. OCR and automatic speed-number recognition are not implemented. The visible “80” is present in the input photograph; it is not read by the program.
 
 ## Current status
-**Core algorithm and repository structure are documented; supplied input/mask evidence is uploaded; script execution and broader validation remain to be completed.**
+
+**Core implementation and repository documentation are present. Four evidence images (input, RGB mask, HSV mask and Canny screenshot) are committed. Execution, final candidate-box evidence and broader validation remain outstanding.**
