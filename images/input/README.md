@@ -1,11 +1,15 @@
 # Input images
 
-Place the road photograph used by the MATLAB script in this folder with the exact filename:
+## Main demonstration image
 
-`original-road-image.jpg`
+`original-road-image.webp` is the road photograph used by the current MATLAB demonstration script.
 
-The script reads this file relative to its own location.
+The script expects this exact relative path:
 
-Use an image you have permission to share. If the source photograph is from an external dataset or website, record its source and licence/attribution here.
+```text
+images/input/original-road-image.webp
+```
 
-The original full-resolution photograph is preferred over a crop taken from a MATLAB screenshot.
+If the installed MATLAB version cannot read WebP, convert the image to PNG, place it here as `original-road-image.png`, and update the script's `inputFile` variable.
+
+For any additional external images, record the source and applicable usage licence or permission. Prefer original, full-resolution inputs over screenshots of application windows.
