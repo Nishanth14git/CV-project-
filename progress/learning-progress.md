@@ -21,6 +21,7 @@ Build and document a MATLAB classical computer-vision pipeline that identifies c
 - [x] Original road photograph.
 - [x] RGB red-mask screenshot.
 - [x] HSV red-mask screenshot.
+- [x] Candidate bounding-box screenshot.
 - [x] Canny edge-detection screenshot.
 
 ## Still to generate from a MATLAB run
@@ -28,9 +29,9 @@ Build and document a MATLAB classical computer-vision pipeline that identifies c
 - [ ] RGB channel exploration PNG.
 - [ ] Cleaned RGB mask PNG.
 - [ ] Side-by-side RGB/HSV comparison PNG.
-- [ ] Final candidate bounding-box PNG.
+- [ ] Fresh candidate bounding-box PNG.
 - [ ] Binary Canny edge-map PNG.
-- [ ] Inspect all outputs and commit the generated files if suitable.
+- [ ] Inspect all outputs and commit regenerated files if suitable.
 
 ## Validation still required
 
@@ -48,4 +49,4 @@ The current pipeline detects candidate red regions using colour and geometry. OC
 
 ## Current status
 
-**Core implementation and repository documentation are present. Four evidence images (input, RGB mask, HSV mask and Canny screenshot) are committed. Execution, final candidate-box evidence and broader validation remain outstanding.**
+**Core implementation and repository documentation are present. Five evidence images (input, RGB mask, HSV mask, candidate bounding-box screenshot and Canny screenshot) are committed. Execution, fresh generated figures and broader validation remain outstanding.**

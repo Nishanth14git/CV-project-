@@ -2,7 +2,7 @@
 
 A classical computer-vision mini-project that explores colour segmentation and geometric filtering to locate **candidate red-bordered speed-limit signs** in road photographs.
 
-> **Demonstration scope:** This repository includes one input road photograph, RGB and HSV masks, and a Canny edge screenshot. The MATLAB program identifies candidate red regions; it does **not** classify a traffic sign or read the printed speed value using OCR. The visible “80” in the photograph is not machine-recognised.
+> **Demonstration scope:** This repository includes one input road photograph, RGB and HSV masks, a Canny edge screenshot and a candidate bounding-box screenshot. The MATLAB program identifies candidate red regions; it does **not** classify a traffic sign or read the printed speed value using OCR. The visible “80” in the photograph is not machine-recognised.
 
 ## Project summary
 
@@ -13,7 +13,7 @@ A classical computer-vision mini-project that explores colour segmentation and g
 | Techniques | RGB and HSV thresholding, morphology, connected components, region properties, bounding boxes, Canny edge detection |
 | Input | Road photograph |
 | Output | Candidate red-region bounding boxes and diagnostic figures |
-| Current evidence | Input image, RGB mask, HSV mask and Canny edge screenshot |
+| Current evidence | Input image, RGB mask, HSV mask, Canny output and candidate-box output |
 | Validation | One example image; broader test plan pending |
 
 ## Visual evidence
@@ -26,10 +26,15 @@ A classical computer-vision mini-project that explores colour segmentation and g
 |---|---|
 | ![RGB red mask](results/masks/rgb-red-mask.webp) | ![HSV red mask](results/masks/hsv-red-mask.webp) |
 
+### Candidate bounding-box detection
+![Final detection](results/detections/final-detection.png)
+
+The green rectangle in the supplied screenshot highlights the sign region in the example photograph. The screenshot is evidence of the supplied demonstration; it does not establish performance on additional road scenes.
+
 ### Canny edge detection
 ![Canny edge detection](results/detections/canny-edge-detection.png)
 
-The files above are project evidence from the supplied example. They illustrate processing on one photograph and are not evidence of performance across different road scenes.
+The edge map contains boundaries from the sign and other scene content, including the road and vegetation.
 
 ## Processing pipeline
 
@@ -96,6 +101,7 @@ CV-project-/
 │   │   ├── rgb-red-mask.webp
 │   │   └── hsv-red-mask.webp
 │   └── detections/
+│       ├── final-detection.png
 │       └── canny-edge-detection.png
 ├── documentation/
 │   ├── methodology.md
@@ -110,7 +116,7 @@ CV-project-/
 
 ## Validation status
 
-The repository contains evidence for one example: the input photograph, RGB mask, HSV mask and Canny edge screenshot. The script can generate the RGB-channel figure, cleaned mask, mask comparison and candidate-box output when run in MATLAB. Those generated outputs still need to be executed, inspected and optionally committed.
+The repository contains evidence for one example: the input photograph, both colour masks, the supplied candidate bounding-box screenshot and the Canny edge screenshot. The script can generate RGB-channel exploration, cleaned-mask, mask-comparison and updated candidate-box outputs when run in MATLAB. Those generated outputs still need to be executed, inspected and optionally committed.
 
 Additional tests (distant signs, angled signs, multiple signs, no-sign images and confusing red objects) remain pending. No accuracy, precision, recall or generalisation claim is made until a labelled test set has been evaluated.
 
