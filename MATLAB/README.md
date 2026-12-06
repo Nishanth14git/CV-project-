@@ -1,33 +1,33 @@
 # MATLAB implementation
 
 ## Main script
+Run `speed_limit_sign_detection.m` from MATLAB. The script resolves the project root relative to its own location.
 
-`speed_limit_sign_detection.m` is the repository-ready script based on the author's submitted MATLAB implementation.
+## Input
+Default input: `images/input/original-road-image.webp`.
 
-## Input image
+If the MATLAB installation cannot read WebP, convert the image to PNG and change `inputFile` near the top of the script to `original-road-image.png`.
 
-The script loads `images/input/original-road-image.jpg` relative to the script location, so it does not depend on MATLAB's current working directory.
+## Processing stages
+1. RGB channel exploration.
+2. RGB red-region segmentation.
+3. HSV red-region segmentation for comparison.
+4. Morphological opening and closing.
+5. Connected-component analysis.
+6. Area, dimension and aspect-ratio candidate filtering.
+7. Green bounding-box visualisation.
+8. Grayscale Canny edge detection.
 
-## Figures produced
+## Saved outputs
+The script creates output folders when needed and saves generated figures under `results/masks/` and `results/detections/`. See [results/README.md](../results/README.md) for the output list.
 
-When run, the script is designed to display:
-- Original image and its red, green and blue channels.
-- RGB red mask.
-- RGB and HSV mask comparison.
-- Cleaned RGB mask after morphological operations.
-- Final candidate detection with a green bounding box.
-- Original image alongside Canny edge output.
+## Selected parameters
+- RGB: `R > 0.4`, `R > 1.3*G`, `R > 1.3*B`.
+- HSV: hue near either end of the hue range, saturation > 0.4, value > 0.2.
+- Morphology: disk radius 3.
+- Candidate filter: area > 1000, width > 30, height > 30, aspect ratio between 0.85 and 1.20.
 
-## Methods and selected parameters
+These thresholds are experimental and specific to the supplied example.
 
-- RGB mask: `R > 0.4`, `R > 1.3*G`, `R > 1.3*B`.
-- HSV comparison: red hue near either end of the hue range, `S > 0.4`, `V > 0.2`.
-- Morphology: disk structuring element with radius 3; opening followed by closing.
-- Candidate conditions: area > 1000, width > 30, height > 30, aspect ratio between 0.85 and 1.2.
-- Edge detection: Canny on the grayscale image.
-
-These are the selected experimental values for the supplied example, not universal thresholds.
-
-## OCR
-
-OCR is an optional bonus in the project brief. It is not included in the current script.
+## Scope
+The script detects candidate red regions; it does not classify the sign or recognise its printed speed number. OCR remains an optional future extension.
